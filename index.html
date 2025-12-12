@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Holiday events and charity gatherings in the Rocky Top & LaFollette community - Christmas 2025">
+    <title>Holiday Happenings | Rocky Top & LaFollette Community</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS Custom Properties
+        ============================================ */
+        :root {
+            /* Colors - Winter Night Palette */
+            --night-deep: #0a1628;
+            --night-mid: #132744;
+            --night-light: #1e3a5f;
+            --snow-white: #f8fafc;
+            --snow-soft: #e2e8f0;
+            --gold-warm: #f6ad55;
+            --gold-bright: #fbd38d;
+            --gold-glow: rgba(246, 173, 85, 0.3);
+            --cranberry: #c53030;
+            --cranberry-soft: #fc8181;
+            --pine-green: #276749;
+            --pine-light: #48bb78;
+            --frost-blue: #90cdf4;
+            
+            /* Typography */
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Outfit', system-ui, sans-serif;
+            
+            /* Spacing Scale */
+            --space-xs: clamp(0.5rem, 1vw, 0.75rem);
+            --space-sm: clamp(0.75rem, 2vw, 1rem);
+            --space-md: clamp(1rem, 3vw, 1.5rem);
+            --space-lg: clamp(1.5rem, 4vw, 2.5rem);
+            --space-xl: clamp(2rem, 6vw, 4rem);
+            --space-2xl: clamp(3rem, 8vw, 6rem);
+            
+            /* Border Radius */
+            --radius-sm: 0.5rem;
+            --radius-md: 1rem;
+            --radius-lg: 1.5rem;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-medium: 300ms ease;
+            --transition-slow: 500ms ease;
+        }
+
+        /* ============================================
+           Reset & Base Styles
+        ============================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 1.125rem;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            color: var(--snow-white);
+            background: linear-gradient(180deg, var(--night-deep) 0%, var(--night-mid) 50%, var(--night-light) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* Focus Styles for A11y */
+        :focus-visible {
+            outline: 2px solid var(--gold-warm);
+            outline-offset: 3px;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-warm);
+            color: var(--night-deep);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            z-index: 1000;
+            transition: top var(--transition-fast);
+        }
+
+        .skip-link:focus {
+            top: var(--space-sm);
+        }
+
+        /* ============================================
+           Snowfall Animation
+        ============================================ */
+        .snowfall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* ============================================
+           Layout Container
+        ============================================ */
+        .container {
+            width: min(90%, 1200px);
+            margin-inline: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ============================================
+           Header & Hero
+        ============================================ */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: var(--space-xl) var(--space-md);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(600px, 90vw);
+            height: min(600px, 90vw);
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero__ornament {
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin-bottom: var(--space-md);
+            animation: gentle-float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--gold-glow));
+        }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero__title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            margin-bottom: var(--space-sm);
+            background: linear-gradient(135deg, var(--snow-white) 0%, var(--gold-bright) 50%, var(--snow-white) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero__subtitle {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--frost-blue);
+            margin-bottom: var(--space-lg);
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards 0.3s;
+        }
+
+        .hero__location {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--snow-soft);
+            padding: var(--space-xs) var(--space-md);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards 0.5s;
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero__scroll {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: 0;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--snow-soft);
+            font-size: 0.85rem;
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards 0.7s;
+        }
+
+        .hero__scroll-icon {
+            width: 24px;
+            height: 40px;
+            border: 2px solid var(--snow-soft);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .hero__scroll-icon::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--gold-warm);
+            border-radius: 2px;
+            animation: scroll-hint 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-hint {
+            0%, 100% { opacity: 1; top: 8px; }
+            50% { opacity: 0.3; top: 20px; }
+        }
+
+        /* ============================================
+           Section Styles
+        ============================================ */
+        section {
+            padding: var(--space-2xl) 0;
+        }
+
+        .section__header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .section__icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        .section__title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            color: var(--snow-white);
+            margin-bottom: var(--space-xs);
+        }
+
+        .section__description {
+            color: var(--snow-soft);
+            font-size: 1.15rem;
+            letter-spacing: 0.015em;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        /* ============================================
+           Event Cards
+        ============================================ */
+        .events-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-lg);
+        }
+
+        .events-grid > * {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .events-grid > * {
+                width: calc(50% - var(--space-lg) / 2);
+            }
+            
+            .events-grid > .event-card--featured {
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .events-grid > * {
+                width: calc(33.333% - var(--space-lg) * 2 / 3);
+            }
+            
+            .events-grid > .event-card--featured {
+                width: 100%;
+            }
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            backdrop-filter: blur(10px);
+            transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cranberry) 0%, var(--gold-warm) 50%, var(--pine-green) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+
+        .event-card:hover,
+        .event-card:focus-within {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px var(--gold-glow);
+        }
+
+        .event-card:hover::before,
+        .event-card:focus-within::before {
+            opacity: 1;
+        }
+
+        .event-card--featured {
+            background: linear-gradient(135deg, rgba(246, 173, 85, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-color: rgba(246, 173, 85, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .event-card--featured {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-lg);
+                align-items: center;
+            }
+        }
+
+        .event-card__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-sm);
+        }
+
+        .event-card__badge--charity {
+            background: rgba(199, 53, 53, 0.2);
+            color: var(--cranberry-soft);
+            border: 1px solid rgba(199, 53, 53, 0.3);
+        }
+
+        .event-card__badge--community {
+            background: rgba(72, 187, 120, 0.2);
+            color: var(--pine-light);
+            border: 1px solid rgba(72, 187, 120, 0.3);
+        }
+
+        .event-card__badge--family {
+            background: rgba(144, 205, 244, 0.2);
+            color: var(--frost-blue);
+            border: 1px solid rgba(144, 205, 244, 0.3);
+        }
+
+        .event-card__badge--featured {
+            background: rgba(246, 173, 85, 0.2);
+            color: var(--gold-bright);
+            border: 1px solid rgba(246, 173, 85, 0.3);
+        }
+
+        .event-card__date {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.9rem;
+            color: var(--gold-warm);
+            margin-bottom: var(--space-xs);
+        }
+
+        .event-card__title {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 3vw, 1.75rem);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .event-card__description {
+            color: var(--snow-soft);
+            margin-bottom: var(--space-md);
+            font-size: 1.05rem;
+            letter-spacing: 0.015em;
+        }
+
+        .event-card__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            color: var(--snow-soft);
+        }
+
+        .event-card__meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .event-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-top: var(--space-md);
+            padding: var(--space-sm) var(--space-md);
+            background: linear-gradient(135deg, var(--gold-warm) 0%, var(--cranberry) 100%);
+            color: var(--snow-white);
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .event-card__link:hover,
+        .event-card__link:focus {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(246, 173, 85, 0.4);
+        }
+
+        /* ============================================
+           Charity Section
+        ============================================ */
+        .charity-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(199, 53, 53, 0.1) 50%, transparent 100%);
+        }
+
+        .charity-cards {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        @media (min-width: 640px) {
+            .charity-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .charity-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            text-align: center;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+            transition: border-color var(--transition-medium), background var(--transition-medium), box-shadow var(--transition-medium), transform var(--transition-medium);
+        }
+
+        .charity-card:hover,
+        .charity-card:focus-within {
+            border-color: rgba(199, 53, 53, 0.5);
+            background: linear-gradient(135deg, rgba(199, 53, 53, 0.2) 0%, rgba(199, 53, 53, 0.1) 100%);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.25),
+                0 0 30px rgba(199, 53, 53, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .charity-card__icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .charity-card__title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .charity-card__description {
+            font-size: 1.05rem;
+            letter-spacing: 0.015em;
+            color: var(--snow-soft);
+            margin-bottom: var(--space-sm);
+        }
+
+        .charity-card__needs {
+            font-size: 0.8rem;
+            color: var(--cranberry-soft);
+            font-style: italic;
+        }
+
+        /* ============================================
+           Quick Links / Resources
+        ============================================ */
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+        }
+
+        .resource-link:hover,
+        .resource-link:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold-warm);
+            color: var(--gold-bright);
+        }
+
+        /* ============================================
+           Footer
+        ============================================ */
+        .footer {
+            text-align: center;
+            padding: var(--space-xl) var(--space-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: var(--space-xl);
+        }
+
+        .footer__message {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-style: italic;
+            color: var(--gold-bright);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer__credits {
+            font-size: 0.85rem;
+            color: var(--snow-soft);
+        }
+
+        .footer__hearts {
+            color: var(--cranberry-soft);
+        }
+
+        .footer__link {
+            color: var(--gold-warm);
+            transition: color var(--transition-fast);
+        }
+
+        .footer__link:hover,
+        .footer__link:focus {
+            color: var(--gold-bright);
+            text-decoration: underline;
+        }
+
+        /* ============================================
+           Scroll to Top Button
+        ============================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-md);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 0 40px var(--gold-glow),
+                0 0 80px rgba(246, 173, 85, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--snow-white);
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity var(--transition-medium), visibility var(--transition-medium), transform var(--transition-medium), background var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .scroll-top::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+            animation: candle-flicker 3s ease-in-out infinite;
+        }
+
+        @keyframes candle-flicker {
+            0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover,
+        .scroll-top:focus {
+            background: linear-gradient(135deg, rgba(199, 53, 53, 0.3) 0%, rgba(246, 173, 85, 0.2) 100%);
+            border-color: rgba(246, 173, 85, 0.4);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                0 0 50px var(--gold-glow),
+                0 0 100px rgba(246, 173, 85, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .scroll-top:hover::before,
+        .scroll-top:focus::before {
+            opacity: 1;
+            animation: candle-flicker-bright 2s ease-in-out infinite;
+        }
+
+        @keyframes candle-flicker-bright {
+            0%, 100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+        }
+
+        .scroll-top:active {
+            transform: translateY(0);
+        }
+
+        .scroll-top__icon {
+            display: block;
+            animation: gentle-bob 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(246, 173, 85, 0.6));
+        }
+
+        @keyframes gentle-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* ============================================
+           Music Toggle Button
+        ============================================ */
+        .music-toggle {
+            position: fixed;
+            bottom: var(--space-lg);
+            left: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 0 40px rgba(72, 187, 120, 0.2),
+                0 0 80px rgba(72, 187, 120, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--snow-white);
+            cursor: pointer;
+            z-index: 100;
+            transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .music-toggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(72, 187, 120, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .music-toggle:hover,
+        .music-toggle:focus {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.3) 0%, rgba(39, 103, 73, 0.2) 100%);
+            border-color: rgba(72, 187, 120, 0.4);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                0 0 50px rgba(72, 187, 120, 0.3),
+                0 0 100px rgba(72, 187, 120, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .music-toggle:active {
+            transform: translateY(0);
+        }
+
+        .music-toggle__icon {
+            display: block;
+            color: var(--snow-white);
+            filter: drop-shadow(0 0 8px rgba(72, 187, 120, 0.8)) drop-shadow(0 0 16px rgba(72, 187, 120, 0.5));
+            transition: transform var(--transition-fast);
+        }
+
+        .music-toggle.playing .music-toggle__icon {
+            animation: music-pulse 0.6s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(72, 187, 120, 1)) drop-shadow(0 0 20px rgba(72, 187, 120, 0.7));
+        }
+
+        .music-toggle__label {
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes music-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* ============================================
+           Utility Classes
+        ============================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .snowfall {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Snowfall Effect -->
+    <div class="snowfall" aria-hidden="true" id="snowfall"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <span class="hero__ornament" aria-hidden="true">🎄</span>
+            <h1 class="hero__title">Holiday Happenings</h1>
+            <p class="hero__subtitle">Celebrate the Season Together</p>
+            <p class="hero__location">
+                <span aria-hidden="true">📍</span>
+                Rocky Top & LaFollette, Tennessee
+            </p>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+            <span>Scroll to explore</span>
+            <div class="hero__scroll-icon"></div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Featured & Community Events -->
+        <section class="events-section" aria-labelledby="events-heading">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__icon" aria-hidden="true">✨</span>
+                    <h2 class="section__title" id="events-heading">Community Events</h2>
+                    <p class="section__description">Gather with neighbors and friends to celebrate the magic of the season</p>
+                </header>
+
+                <div class="events-grid">
+                    <!-- Featured Event -->
+                    <article class="event-card event-card--featured">
+                        <div>
+                            <span class="event-card__badge event-card__badge--featured">⭐ Featured Event</span>
+                            <p class="event-card__date">
+                                <span aria-hidden="true">📅</span>
+                                <time datetime="2025-12-14">Saturday, December 14</time>
+                            </p>
+                            <h3 class="event-card__title">Rocky Top Christmas Parade & Tree Lighting</h3>
+                            <p class="event-card__description">Join the whole community for our beloved annual parade down Main Street, followed by the official tree lighting ceremony at City Park. Hot cocoa, carolers, and a special visit from Santa!</p>
+                        </div>
+                        <div>
+                            <div class="event-card__meta">
+                                <span class="event-card__meta-item">
+                                    <span aria-hidden="true">🕕</span>
+                                    6:00 PM - 9:00 PM
+                                </span>
+                                <span class="event-card__meta-item">
+                                    <span aria-hidden="true">📍</span>
+                                    Main Street & City Park
+                                </span>
+                                <span class="event-card__meta-item">
+                                    <span aria-hidden="true">💰</span>
+                                    Free
+                                </span>
+                            </div>
+                            <a href="#" class="event-card__link">
+                                Learn More
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Event Card -->
+                    <article class="event-card">
+                        <span class="event-card__badge event-card__badge--family">👨‍👩‍👧 Family</span>
+                        <p class="event-card__date">
+                            <span aria-hidden="true">📅</span>
+                            <time datetime="2025-12-13">Friday, December 13</time>
+                        </p>
+                        <h3 class="event-card__title">Breakfast with Santa</h3>
+                        <p class="event-card__description">Bring the little ones for pancakes, photos with Santa, and holiday crafts at the Community Center.</p>
+                        <div class="event-card__meta">
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">🕘</span>
+                                9:00 AM - 11:00 AM
+                            </span>
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">💰</span>
+                                $5/child
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Event Card -->
+                    <article class="event-card">
+                        <span class="event-card__badge event-card__badge--community">🎵 Community</span>
+                        <p class="event-card__date">
+                            <span aria-hidden="true">📅</span>
+                            <time datetime="2025-12-15">Sunday, December 15</time>
+                        </p>
+                        <h3 class="event-card__title">Community Christmas Cantata</h3>
+                        <p class="event-card__description">Local churches unite for a beautiful evening of Christmas music and fellowship at First Baptist Church.</p>
+                        <div class="event-card__meta">
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">🕖</span>
+                                7:00 PM
+                            </span>
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">💰</span>
+                                Free
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Event Card -->
+                    <article class="event-card">
+                        <span class="event-card__badge event-card__badge--family">🎨 Family</span>
+                        <p class="event-card__date">
+                            <span aria-hidden="true">📅</span>
+                            <time datetime="2025-12-16">Monday, December 16</time>
+                        </p>
+                        <h3 class="event-card__title">Holiday Craft Night</h3>
+                        <p class="event-card__description">Create handmade ornaments and decorations at the LaFollette Public Library. All supplies provided!</p>
+                        <div class="event-card__meta">
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">🕕</span>
+                                5:30 PM - 7:30 PM
+                            </span>
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">💰</span>
+                                Free
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Event Card -->
+                    <article class="event-card">
+                        <span class="event-card__badge event-card__badge--community">🛍️ Community</span>
+                        <p class="event-card__date">
+                            <span aria-hidden="true">📅</span>
+                            <time datetime="2025-12-20">Friday, December 20</time>
+                        </p>
+                        <h3 class="event-card__title">Small Business Saturday Market</h3>
+                        <p class="event-card__description">Shop local! Browse handmade gifts, baked goods, and treasures from your neighbors at the Civic Center.</p>
+                        <div class="event-card__meta">
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">🕙</span>
+                                10:00 AM - 4:00 PM
+                            </span>
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">💰</span>
+                                Free Entry
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Event Card -->
+                    <article class="event-card">
+                        <span class="event-card__badge event-card__badge--family">⛪ Family</span>
+                        <p class="event-card__date">
+                            <span aria-hidden="true">📅</span>
+                            <time datetime="2025-12-21">Saturday, December 21</time>
+                        </p>
+                        <h3 class="event-card__title">Live Nativity & Hayride</h3>
+                        <p class="event-card__description">Experience the Christmas story come to life with live animals, followed by a hayride through decorated trails.</p>
+                        <div class="event-card__meta">
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">🕕</span>
+                                6:00 PM - 8:30 PM
+                            </span>
+                            <span class="event-card__meta-item">
+                                <span aria-hidden="true">💰</span>
+                                Free
+                            </span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charity Events Section -->
+        <section class="charity-section" aria-labelledby="charity-heading">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__icon" aria-hidden="true">❤️</span>
+                    <h2 class="section__title" id="charity-heading">Give Back This Season</h2>
+                    <p class="section__description">Ways to spread warmth and kindness to our neighbors in need</p>
+                </header>
+
+                <div class="charity-cards">
+                    <article class="charity-card">
+                        <span class="charity-card__icon" aria-hidden="true">🎁</span>
+                        <h3 class="charity-card__title">Angel Tree Program</h3>
+                        <p class="charity-card__description">Sponsor a child's Christmas wish. Pick up a tag at any local bank or the Community Center.</p>
+                        <p class="charity-card__needs">Deadline: December 18th</p>
+                    </article>
+
+                    <article class="charity-card">
+                        <span class="charity-card__icon" aria-hidden="true">🥫</span>
+                        <h3 class="charity-card__title">Holiday Food Drive</h3>
+                        <p class="charity-card__description">Help stock the Campbell County Food Bank for families during the holidays.</p>
+                        <p class="charity-card__needs">Needed: Canned goods, stuffing, cranberry sauce</p>
+                    </article>
+
+                    <article class="charity-card">
+                        <span class="charity-card__icon" aria-hidden="true">🧥</span>
+                        <h3 class="charity-card__title">Coats for Kids</h3>
+                        <p class="charity-card__description">Donate new or gently used coats to keep local children warm this winter.</p>
+                        <p class="charity-card__needs">Drop-off: LaFollette Fire Department</p>
+                    </article>
+
+                    <article class="charity-card">
+                        <span class="charity-card__icon" aria-hidden="true">🍽️</span>
+                        <h3 class="charity-card__title">Community Christmas Dinner</h3>
+                        <p class="charity-card__description">Volunteer to serve or donate to provide a warm meal for seniors and those alone this Christmas.</p>
+                        <p class="charity-card__needs">December 25th at Civic Center</p>
+                    </article>
+                </div>
+
+                <div class="resources">
+                    <a href="#" class="resource-link">
+                        <span aria-hidden="true">📞</span>
+                        Volunteer Hotline
+                    </a>
+                    <a href="#" class="resource-link">
+                        <span aria-hidden="true">📋</span>
+                        Sign Up to Help
+                    </a>
+                    <a href="#" class="resource-link">
+                        <span aria-hidden="true">💳</span>
+                        Donate Online
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer__message">"The best way to spread Christmas cheer is singing loud for all to hear."</p>
+        <p class="footer__credits">
+            Made with <span class="footer__hearts" aria-label="love">❤️</span> for our community
+            <br>
+            <small>Designed & developed by <a href="https://hcweblabs.com" class="footer__link">HC Web Labs</a></small>
+        </p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <span class="scroll-top__icon" aria-hidden="true">⭐</span>
+    </button>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle" aria-label="Play Christmas music" aria-pressed="false">
+        <svg class="music-toggle__icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span class="music-toggle__label">Play!</span>
+    </button>
+
+    <script>
+        // ============================================
+        // Snowfall Animation
+        // ============================================
+        (function createSnowfall() {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            const snowfall = document.getElementById('snowfall');
+            if (!snowfall) return;
+
+            const snowflakes = ['❄', '❅', '❆', '✦', '✧'];
+            const maxSnowflakes = 50;
+
+            function createSnowflake() {
+                if (snowfall.children.length >= maxSnowflakes) return;
+
+                const snowflake = document.createElement('span');
+                snowflake.classList.add('snowflake');
+                snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.fontSize = (Math.random() * 0.8 + 0.5) + 'rem';
+                snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+                snowflake.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+
+                snowfall.appendChild(snowflake);
+
+                snowflake.addEventListener('animationend', () => {
+                    snowflake.remove();
+                });
+            }
+
+            // Initial burst
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createSnowflake, i * 200);
+            }
+
+            // Continuous snowfall
+            setInterval(createSnowflake, 800);
+        })();
+
+        // ============================================
+        // Intersection Observer for Scroll Animations
+        // ============================================
+        (function initScrollAnimations() {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            const cards = document.querySelectorAll('.event-card, .charity-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        })();
+
+        // ============================================
+        // Scroll to Top Button
+        // ============================================
+        (function initScrollToTop() {
+            const scrollBtn = document.getElementById('scrollTop');
+            if (!scrollBtn) return;
+
+            const toggleVisibility = () => {
+                if (window.scrollY > 400) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            };
+
+            window.addEventListener('scroll', toggleVisibility, { passive: true });
+
+            scrollBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        })();
+
+        // ============================================
+        // Christmas Music Player (Music Box Style)
+        // ============================================
+        (function initMusicPlayer() {
+            const musicBtn = document.getElementById('musicToggle');
+            if (!musicBtn) return;
+
+            const labelEl = musicBtn.querySelector('.music-toggle__label');
+            let audioContext = null;
+            let isPlaying = false;
+            let scheduledNotes = [];
+            let nextNoteTime = 0;
+            let currentNote = 0;
+            let timerID = null;
+
+            // "We Wish You a Merry Christmas" melody - music box style
+            // Key of G major - Just the verse on repeat
+            const melody = [
+                // "We wish you a merry Christmas" (D G G A G F# E E)
+                { note: 293.66, duration: 0.5 },  // D4 - We
+                { note: 392.00, duration: 0.5 },  // G4 - wish
+                { note: 392.00, duration: 0.25 }, // G4 - you
+                { note: 440.00, duration: 0.25 }, // A4 - a
+                { note: 392.00, duration: 0.25 }, // G4 - mer
+                { note: 369.99, duration: 0.25 }, // F#4 - ry
+                { note: 329.63, duration: 0.5 },  // E4 - Christ
+                { note: 329.63, duration: 0.5 },  // E4 - mas
+                // "We wish you a merry Christmas" (E A A B A G F# D)
+                { note: 329.63, duration: 0.5 },  // E4 - We
+                { note: 440.00, duration: 0.5 },  // A4 - wish
+                { note: 440.00, duration: 0.25 }, // A4 - you
+                { note: 493.88, duration: 0.25 }, // B4 - a
+                { note: 440.00, duration: 0.25 }, // A4 - mer
+                { note: 392.00, duration: 0.25 }, // G4 - ry
+                { note: 369.99, duration: 0.5 },  // F#4 - Christ
+                { note: 293.66, duration: 0.5 },  // D4 - mas
+                // "We wish you a merry Christmas" (D B B C B A G E)
+                { note: 293.66, duration: 0.5 },  // D4 - We
+                { note: 493.88, duration: 0.5 },  // B4 - wish
+                { note: 493.88, duration: 0.25 }, // B4 - you
+                { note: 523.25, duration: 0.25 }, // C5 - a
+                { note: 493.88, duration: 0.25 }, // B4 - mer
+                { note: 440.00, duration: 0.25 }, // A4 - ry
+                { note: 392.00, duration: 0.5 },  // G4 - Christ
+                { note: 329.63, duration: 0.5 },  // E4 - mas
+                // "and a happy New Year" (D D E A F# G)
+                { note: 293.66, duration: 0.25 }, // D4 - and
+                { note: 293.66, duration: 0.25 }, // D4 - a
+                { note: 329.63, duration: 0.5 },  // E4 - hap
+                { note: 440.00, duration: 0.5 },  // A4 - py
+                { note: 369.99, duration: 0.5 },  // F#4 - New
+                { note: 392.00, duration: 1 },    // G4 - Year
+                { note: 0, duration: 1 },         // rest before loop
+            ];
+
+            const tempo = 88; // BPM
+            const noteLength = 60 / tempo;
+
+            function createMusicBoxTone(freq, startTime, duration) {
+                if (freq === 0) return; // rest
+
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                // Music box uses a bell-like tone (sine + harmonics)
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(freq, startTime);
+
+                // Create that sparkly music box envelope
+                gainNode.gain.setValueAtTime(0, startTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, startTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.15, startTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration * noteLength);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + duration * noteLength + 0.1);
+
+                // Add a subtle harmonic for sparkle
+                const harmonic = audioContext.createOscillator();
+                const harmGain = audioContext.createGain();
+                harmonic.type = 'sine';
+                harmonic.frequency.setValueAtTime(freq * 3, startTime);
+                harmGain.gain.setValueAtTime(0, startTime);
+                harmGain.gain.linearRampToValueAtTime(0.08, startTime + 0.005);
+                harmGain.gain.exponentialRampToValueAtTime(0.01, startTime + duration * noteLength * 0.5);
+                
+                harmonic.connect(harmGain);
+                harmGain.connect(audioContext.destination);
+                harmonic.start(startTime);
+                harmonic.stop(startTime + duration * noteLength);
+            }
+
+            function scheduleNote() {
+                const note = melody[currentNote];
+                createMusicBoxTone(note.note, nextNoteTime, note.duration);
+                nextNoteTime += note.duration * noteLength;
+                currentNote = (currentNote + 1) % melody.length;
+            }
+
+            function scheduler() {
+                while (nextNoteTime < audioContext.currentTime + 0.1) {
+                    scheduleNote();
+                }
+                timerID = setTimeout(scheduler, 50);
+            }
+
+            function startMusic() {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                isPlaying = true;
+                currentNote = 0;
+                nextNoteTime = audioContext.currentTime;
+                scheduler();
+                
+                musicBtn.classList.add('playing');
+                musicBtn.setAttribute('aria-pressed', 'true');
+                musicBtn.setAttribute('aria-label', 'Pause Christmas music');
+                if (labelEl) labelEl.textContent = 'Pause!';
+            }
+
+            function stopMusic() {
+                isPlaying = false;
+                if (timerID) {
+                    clearTimeout(timerID);
+                    timerID = null;
+                }
+                
+                musicBtn.classList.remove('playing');
+                musicBtn.setAttribute('aria-pressed', 'false');
+                musicBtn.setAttribute('aria-label', 'Play Christmas music');
+                if (labelEl) labelEl.textContent = 'Play!';
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    stopMusic();
+                } else {
+                    startMusic();
+                }
+            });
+
+            // Stop music when page is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && isPlaying) {
+                    stopMusic();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
